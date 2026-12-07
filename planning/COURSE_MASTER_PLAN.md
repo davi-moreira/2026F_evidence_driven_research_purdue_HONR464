@@ -271,7 +271,7 @@ alignment, and responsible interpretation — never coding elegance.
 | Component | Weight |
 |---|---|
 | Attendance (iClicker) | 1 |
-| Participation (studio feedback surveys + profile survey + course reflection + other constructive contributions; one undivided block, D57, amended D58) | 9 |
+| Participation (studio feedback surveys + profile survey + course reflection; one undivided block, D57, amended D58) | 9 |
 | IYT Practice (the book's "It is your turn" sections, due on each chapter's reading date; completion, D58, amended D61) | 15 |
 | Final Project | 75 |
 | **Total** | **100** |

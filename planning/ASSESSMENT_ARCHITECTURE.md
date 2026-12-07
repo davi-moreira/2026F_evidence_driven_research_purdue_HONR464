@@ -81,7 +81,7 @@ must match exactly.
 | Component | Weight | What it contains |
 |---|---:|---|
 | **Attendance** (iClicker) | **1%** | 85% attendance target |
-| **Participation** (one undivided block) | **9%** | Studio feedback surveys (12), the student profile survey, the course reflection, and other constructive contributions — every item one equal credit, graded for completion (D57, amended D58) |
+| **Participation** (one undivided block) | **9%** | Studio feedback surveys (12), the student profile survey, and the course reflection — every item one equal credit, graded for completion (D57, amended D58) |
 | **IYT Practice** (one undivided block) | **15%** | The EDR\|AI "It is your turn" sections of the required chapters, each due 11:59 PM on the date that chapter's reading was due, graded for completion (D58, amended D61) |
 | **Final Project** | **75%** | Milestone Deliverables, Peer Evaluation, Peer Review, Poster Presentation at the Purdue Undergraduate Research Conference, and Instructor/TA Evaluation |
 | **Total** | **100%** | |

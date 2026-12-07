@@ -629,9 +629,10 @@ def main():
               "because the course depends on live investigation, feedback, and "
               "project work that cannot be fully reconstructed afterward.",
          bold_prefix="Attendance:")
+    # D96 (2026-12-04): "and other constructive contributions to the course"
+    # removed with the retired contribution adjustment.
     para(doc, " Participation is graded as one block. It covers the required "
-              "course surveys, the course-closing reflection, and other "
-              "constructive contributions to the course. These items are scored "
+              "course surveys and the course-closing reflection. These items are scored "
               "for completion and timeliness, never for the opinions they "
               "express, and the lowest few scores are dropped automatically. "
               "The full list, the due dates, and the submission instructions "

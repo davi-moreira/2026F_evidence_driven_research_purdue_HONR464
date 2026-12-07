@@ -512,8 +512,8 @@ def gradebook_spec(config: dict) -> str:
         "participation": (
             "Participation",
             "One undivided block (D57, re-partitioned by D58): 12 studio "
-            "feedback surveys, the student profile survey, the course "
-            "reflection, and other constructive contributions",
+            "feedback surveys, the student profile survey, and the course "
+            "reflection",  # D96: "other constructive contributions" removed
         ),
         "iyt_practice": (
             "IYT Practice",

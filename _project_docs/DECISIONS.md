@@ -5906,3 +5906,13 @@ and the `.docx`), nb01's weights table, `brightspace/gradebook_spec.md` and the
 generator strings in `scripts/build_brightspace_kit.py` still list "other constructive
 contributions" among what Participation covers. With the adjustment retired, that
 clause has no mechanism.
+
+**Applied 2026-12-07 (Davi: "Yes, remove it").** "Other constructive contributions"
+is removed from what Participation covers: `syllabus.qmd` (rendered), the syllabus
+`.docx` generator and the regenerated `.docx` (D62 check first: Davi's Nov 30 file held
+no hand edits, only the D95 Week 16 titles differed; his copy was kept aside), nb01's
+weights table (source edited, notebook rebuilt; the one cell line is the only content
+change), the Brightspace kit label and the regenerated `brightspace/gradebook_spec.md`,
+and the Participation rows of `planning/ASSESSMENT_ARCHITECTURE.md` and
+`planning/COURSE_MASTER_PLAN.md`. The rule text describing the retired adjustment stays
+behind its banners.
