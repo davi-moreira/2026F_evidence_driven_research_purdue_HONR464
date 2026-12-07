@@ -5882,6 +5882,20 @@ itself stays open three more days). The syllabus `.docx` and the schedule `.docx
 not rebuilt (D62); nb16's notebook text still describes the Friday reflection as
 written in the room.
 
+**Applied 2026-12-07 (morning of the first work session).** The announcement was
+published (2085446). The M17 submissions were copied into the private student
+folders, and every package was read before sharing; each package's data was checked
+for anything about people (none was). The packages folder now holds each
+complete package as submitted, plus the author's final printed poster so evaluators
+can check its numbers. M17 reports that carry instructor requests or an action plan
+were kept out, because those are personal (D82). Where the README exists only inside
+the M17 report, that report went in with the package. Packages that reached Brightspace
+without their runnable parts stay out until the author uploads them. The folder README
+now says more packages arrive during the week. The form (Active, 0 responses), the
+M18 assignment links and the public view-only link were verified. Per-author detail is
+private: `_adm/student_research/2026Fall/peer_reproduction/2026-12-07_folder_fill_log.md`.
+Post 2056046 is still an unpublished draft with the old wording.
+
 ## D96 — Participation's ±0.9 contribution adjustment is retired for this edition (2026-12-04)
 
 **Context.** D57 made "other constructive contributions to the course" a documented
