@@ -4,7 +4,7 @@
 
 [[Question:DB]]
 [[ID:intro]]
-<strong>Course reflection: scientific discovery and AI in research.</strong> About twenty-five minutes, answered in our last class.<br><br>This is how you help me rebuild the course for the next group of researchers. The most useful answer names a place in the course (a week, a milestone, a chapter, a notebook, a tool), says what to change there, and says why.<br><br>Credit is for submitting, never for what you say. A sharp criticism earns exactly the same credit as praise, and it is the more useful of the two.<br><br>The survey does not ask your name or username, and it does not record your IP address or location. With four of you, I may still recognize a project from what you write, so I will read these answers only after final grades are submitted.<br><br>This is not the University's course evaluation, which is separate and anonymous. Please answer that one too.<br><br>To get credit, take a screenshot of the confirmation page at the end and upload it to Brightspace.
+<strong>Course reflection: scientific discovery and AI in research.</strong> About thirty minutes. We start it together in our last class meeting; if you need more time, close the page and come back to finish it on the same device and browser.<br><br>This is how you help me rebuild the course for the next group of researchers. The most useful answer names a place in the course (a week, a milestone, a chapter, a notebook, a tool), says what to change there, and says why.<br><br>Credit is for submitting, never for what you say. A sharp criticism earns exactly the same credit as praise, and it is the more useful of the two.<br><br>The survey does not ask your name or username, and it does not record your IP address or location. With four of you, I may still recognize a project from what you write, so I will read these answers only after final grades are submitted.<br><br>This is not the University's course evaluation, which is separate and anonymous. Please answer that one too.<br><br>To get credit, take a screenshot of the confirmation page at the end and upload it to Brightspace.
 
 [[PageBreak]]
 
@@ -18,23 +18,94 @@ Read your semester backwards, from the claim you defended at the Expo to the cur
 [[ID:ai_division]]
 Name one research task where AI helped you most, and one decision you refused to hand to any AI tool. For each one, say which part of the course prepared you for it, or should have.
 
+[[PageBreak]]
+
+[[Block:What you learned: before and now]]
+
 [[Question:Matrix]]
-[[ID:readiness]]
-If you started a new research question on your own tomorrow, how ready would you be to do each step without this course?
+[[ID:level_before]]
+<strong>Before the course.</strong> Think back to the first week of the semester. At that point, what was your level in each of these?
 [[Choices]]
-Turn a curiosity into a question research can answer
-Choose a design that can answer it, and say what it cannot answer
-Find sources and check that they are real and say what you claim
+Find a gap in a field and turn it into a well-scoped research problem
+Write a research question that data can answer
+Choose a method (description, inference, prediction, or causal reasoning) and justify it
+Say what a research design can and cannot establish
+Find sources and check that they are real and say what is claimed
 Get data and record where it came from and what it measures
 Run an analysis that someone else can reproduce
-Check AI output before you rely on it
-State a claim with its uncertainty and its limits
-Present and defend your work to a public audience
+Use AI as a research assistant and check its output before relying on it
+State a finding with its uncertainty and its limits
+Explain my research in writing (a research note or a poster)
+Present and defend my research to a public audience
 [[Answers]]
-Ready on my own
-Ready with a guide
-Not ready yet
-The course did not cover this for me
+I could not do this
+Only with step-by-step help
+With a guide or an example
+On my own
+Well enough to teach someone else
+
+[[Question:Matrix]]
+[[ID:level_now]]
+<strong>Now.</strong> At the end of the course, what is your level in each of the same things?
+[[Choices]]
+Find a gap in a field and turn it into a well-scoped research problem
+Write a research question that data can answer
+Choose a method (description, inference, prediction, or causal reasoning) and justify it
+Say what a research design can and cannot establish
+Find sources and check that they are real and say what is claimed
+Get data and record where it came from and what it measures
+Run an analysis that someone else can reproduce
+Use AI as a research assistant and check its output before relying on it
+State a finding with its uncertainty and its limits
+Explain my research in writing (a research note or a poster)
+Present and defend my research to a public audience
+[[Answers]]
+I could not do this
+Only with step-by-step help
+With a guide or an example
+On my own
+Well enough to teach someone else
+
+[[Question:TE:Essay]]
+[[ID:learning_change]]
+Look at your two answers above. Where did you grow the most, and what in the course made that happen? Where did you grow the least, and what would have helped?
+
+[[PageBreak]]
+
+[[Block:Your experience in the course]]
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:overall]]
+Overall, how would you rate your experience in this course?
+[[Choices]]
+Excellent
+Good
+Fair
+Poor
+Very poor
+
+[[Question:Matrix]]
+[[ID:experience]]
+How much do you agree with each statement about your experience?
+[[Choices]]
+I understood what each milestone asked me to do
+I received feedback in time to use it on the next milestone
+I felt comfortable asking questions and saying when I was stuck
+I could get help from the instructor when I needed it
+The research project felt like my own
+The course kept me curious about my question
+The class format (lessons on Monday and Wednesday, studio on Friday) worked for me
+Working with AI in this course made me a more careful researcher, not a more dependent one
+[[Answers]]
+Strongly agree
+Agree
+Neither agree nor disagree
+Disagree
+Strongly disagree
+
+[[Question:TE:Essay]]
+[[ID:experience_why]]
+In two or three sentences, what shaped your experience in this course the most, for better or for worse?
 
 [[PageBreak]]
 
@@ -57,7 +128,9 @@ The AI Research Ledger
 The AI tools you used for the course
 The poster production labs
 The pitches, the peer review, and the practice presentations before the Expo
+Presenting your poster at the Undergraduate Research Expo
 The reproducible package and the cold run
+Reproducing your colleagues' packages (Milestone 18)
 [[Answers]]
 Helped a lot
 Helped somewhat
@@ -99,7 +172,7 @@ Milestones 1 to 4: the problem, the question, the evidence, the contract
 Milestones 5 to 7: the pathway, the data, the first analysis
 Milestones 8 to 10: robustness, the research note, the poster draft
 Milestones 11 to 16: the final poster, the Expo, and the reflection
-Milestone 17: the package and the cold run
+Milestones 17 and 18: your package, the cold run, and reproducing your colleagues' packages
 None was hard to keep up with
 
 [[Question:TE:Essay]]
@@ -120,7 +193,7 @@ AI in the course: where did the course's way of working with AI (Ask, Verify, Do
 
 [[Question:MC:SingleAnswer:Vertical]]
 [[ID:recommend]]
-Would you recommend this course to a friend in the Honors College?
+Would you recommend this course to a friend or colleague in the Honors College?
 [[Choices]]
 Yes, without reservation
 Yes, with a warning
@@ -129,7 +202,7 @@ No
 
 [[Question:TE:Essay]]
 [[ID:advice_next]]
-In one or two sentences, what would you tell someone in the Honors College who is deciding whether to take this course next fall?
+In one or two sentences, what would you tell a friend or colleague who is deciding whether to take this course next fall? If you chose "with a warning", say what the warning is.
 
 [[Question:TE:Essay]]
 [[ID:anything_else]]

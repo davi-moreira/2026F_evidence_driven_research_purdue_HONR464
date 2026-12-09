@@ -5930,3 +5930,39 @@ change), the Brightspace kit label and the regenerated `brightspace/gradebook_sp
 and the Participation rows of `planning/ASSESSMENT_ARCHITECTURE.md` and
 `planning/COURSE_MASTER_PLAN.md`. The rule text describing the retired adjustment stays
 behind its banners.
+
+## D97 — The course reflection survey is revised and opens in Wednesday's class (2026-12-09)
+
+**Context.** D95 made Fri Dec 11 asynchronous, so the course reflection the
+instrument said was "answered in our last class" could no longer be answered in the
+room on Friday. Davi asked (2026-12-09) for students to start it in class that day at
+1:20 PM, and for the survey to cover what the course did, the student experience,
+the level of learning before and after the course, whether they would recommend it,
+and how to improve it.
+
+**What changed (live in Qualtrics `SV_e9SBBr3EWozGLmS`, published 2026-12-09).**
+- New block *What you learned: before and now*: two 11-row matrices (`level_before`,
+  `level_now`) on one five-point behavioural scale, mapped to the seven syllabus
+  learning outcomes, plus `learning_change`. They replace the after-only `readiness`
+  matrix. The before column is a retrospective self-report, read as a lead, never
+  as a measured gain.
+- New block *Your experience in the course*: `overall`, an eight-statement agreement
+  matrix `experience`, and `experience_why`.
+- `components` gains *Presenting at the Expo* and *Reproducing your colleagues'
+  packages (M18)*; `hardest_stretch` names M17–18; `recommend` and `advice_next`
+  say "friend or colleague".
+- Intro: about thirty minutes, started in the last class meeting, finish later on the
+  same device. A custom end-of-survey message now names the survey and the
+  Brightspace item (the live survey had still shown Qualtrics' default).
+- Availability: opens **Wed Dec 9, 1:00 PM** (was Fri Dec 11, 12:00 AM); still closes
+  Sat Dec 19, 12:00 AM. 19 of 21 items forced; anonymized; 0 responses existed when
+  the old blocks were removed (they sit in the Qualtrics trash).
+
+**Unchanged.** Due Fri Dec 11, 11:59 PM; one participation credit for completion; the
+promise to read answers only after final grades. Brightspace *Participation:
+Reflection Survey* (folder 1612833) keeps its dates; only its instructions were
+updated (Wednesday start, thirty minutes, the new confirmation wording).
+
+**Open for Davi.** The folder's end date equals its due date, so the seven-day
+half-credit window of the participation rule cannot be used through it unless the end
+date is extended.
