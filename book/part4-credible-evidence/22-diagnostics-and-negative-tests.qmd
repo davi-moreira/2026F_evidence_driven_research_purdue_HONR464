@@ -133,14 +133,13 @@ the point.
 
 A negative control earns its name only under stated conditions: it must share the suspected bias and be unable to show the real effect [@lipsitch2010negative].
 
-The block below reads every condition at once, the blank disk included, because a negative control means nothing until you have also seen that the assay can detect something. It sets the size of solvent effect that would matter before reading any plate, then reports each control as a difference from the blank with its interval, not as a verdict.
+The block below reads every condition at once, the blank disk included, because a negative control means nothing until you have also seen that the assay can detect something. It sets the size of solvent effect that would matter before reading any plate, then reports every condition as a difference from the blank with its interval, not as a verdict.
 
 ```python
 import numpy as np, pandas as pd
+from scipy import stats
 SEED = 464
 rng = np.random.default_rng(SEED)
-
-from scipy import stats
 
 # Zone of inhibition: diameter of the clear area (mm), the 6 mm disk included,
 # so a disk that does nothing reads about its own width. Ten plates each.
@@ -152,31 +151,24 @@ conditions = {
     "extract in 20% ethanol": 11.5,         # the redo at lower solvent
 }
 plates = {c: rng.normal(mu, 0.5, size=10) for c, mu in conditions.items()}
-print(pd.DataFrame({"condition": list(plates),
-                    "mean zone (mm)": [v.mean().round(1) for v in plates.values()],
-                    "max zone (mm)": [v.max().round(1) for v in plates.values()]})
-      .to_string(index=False))
-
-# Decided BEFORE reading any plate: a solvent ring this wide would change
-# what you could say about the extract's ring, about 8 mm past the blank.
+blank = plates.pop("blank disk (nothing added)")
+# set BEFORE reading any plate: a solvent ring this wide would change your conclusion
 matters = 1.0   # mm
 
-def minus_blank(name):
-    a, b = plates[name], plates["blank disk (nothing added)"]
-    diff = a.mean() - b.mean()
-    se = np.sqrt(a.var(ddof=1) / a.size + b.var(ddof=1) / b.size)
-    mult = stats.t.ppf(0.975, a.size + b.size - 2)   # ten plates: wider than 1.96
-    return diff, diff - mult * se, diff + mult * se
+print("condition                       minus blank   95% interval")
+ci = {}
+for c, v in plates.items():
+    d = v.mean() - blank.mean()
+    se = np.sqrt(v.var(ddof=1) / v.size + blank.var(ddof=1) / blank.size)
+    m = stats.t.ppf(0.975, v.size + blank.size - 2)   # ten plates: wider than 1.96
+    ci[c] = (d - m * se, d + m * se)
+    print(f"{c:30s} {d:+8.2f} mm   {ci[c][0]:+.2f} to {ci[c][1]:+.2f}")
 
-d, lo, hi = minus_blank("vehicle only (70% ethanol)")
-print(f"\nvehicle minus blank    : {d:+.2f} mm, 95% interval {lo:+.2f} to {hi:+.2f}")
-print(f"  a {matters:.0f} mm solvent ring is "
-      f"{'above the whole interval' if hi < matters else 'still inside the interval'}")
-d, lo, hi = minus_blank("standard antibiotic")
-print(f"antibiotic minus blank : {d:+.2f} mm, 95% interval {lo:+.2f} to {hi:+.2f}")
-print("  the assay answers a strong inhibitor. whether it could see a 1 mm")
-print("  solvent ring is the width of the vehicle interval, not this line")
-print("\nboth controls must be read before the extract's ring means anything.")
+hi = ci["vehicle only (70% ethanol)"][1]
+print(f"\na {matters:.0f} mm solvent ring is "
+      f"{'above the whole vehicle interval' if hi < matters else 'still inside it'}.")
+print("the antibiotic row shows the assay answers a strong inhibitor; whether it")
+print("could see a 1 mm solvent ring is the width of the vehicle row, not that row.")
 print("a negative control that passes on a broken assay proves nothing")
 ```
 

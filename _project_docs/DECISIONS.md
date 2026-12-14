@@ -5988,8 +5988,10 @@ PT/ES translations stay frozen, D36, and the items join their resync backlog).
    antibiotic > 5 mm), against its own "never a pass line" and its warning that an
    assay which detects a strong antibiotic can still miss a 1 mm shift. The block now
    fixes the size of solvent effect that would matter *before* any plate is read, adds
-   a blank disk, and reports each control as a difference from the blank with a 95%
-   interval (t multiplier, ten plates). No verdict is printed.
+   a blank disk, and reports every condition as a difference from the blank with a 95%
+   interval (t multiplier, ten plates), then says whether the declared 1 mm lies above
+   the vehicle's interval. No PASS/FAIL is printed. The block was kept to 33 lines so
+   its Studio 8 code slide stays legible.
 3. **Ch. 25 measurement scale.** The worked example read a no-effect disk as 0.0 mm
    (ring width); the simulation read 6.3 mm (zone diameter, disk included). Both now use
    the diameter with the 6 mm disk included, stated in the prose; the clip at zero and
