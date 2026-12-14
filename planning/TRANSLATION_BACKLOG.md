@@ -333,3 +333,27 @@ end-of-freeze pass:
   - the `sections:` registry entries;
   - BOOK_REVIEW_STATUS keys;
   - the TOC section.
+
+## D98 — Student-reported errata (2026-12-14), EN only
+
+Carry each into `book-pt/` and `book-es/` at the resync. See
+`_project_docs/DECISIONS.md` D98 for the reasoning.
+
+- **Ch. 22 §22.3** (`19-ai-as-programmer`): the "one in six" sentence becomes
+  102 of 240 confirmed, 42% to 76%, a third unknown; the block gains the
+  `confirmed on time` print line.
+- **Ch. 25 §25.1 and §25.3** (`22-diagnostics-and-negative-tests`): the
+  measurement-scale sentence (diameter, disk included, blank reference), the
+  new lead-in, and the rewritten worked-example block (blank disk, pre-declared
+  1 mm, differences with t intervals, no PASS/FAIL).
+- **Ch. 32 §32.3** (`27-research-posters`): overlap is not the test; the gap's
+  interval (-2 to +9) in the prose, the code and the honest headline.
+- **Ch. 1 §1.5 step 5** (`05-from-curiosity-to-a-research-problem`): steps 2-4
+  named as the checks; the prompt is a pool for one second candidate.
+- **Ch. 16 §16.3** (`13-experimental-descriptive-research`): fails on reach,
+  not on identification.
+- **Ch. 24 §24.2** (`21-robustness-and-sensitivity`): the dividing-line
+  paragraph.
+- **Ch. 37 §37.2-§37.3** (`34-open-and-reusable-research-packages`): the
+  licence paragraph, the missing-registration comment and print label, and
+  "sin two" in the seed comment.
