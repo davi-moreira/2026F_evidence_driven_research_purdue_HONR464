@@ -1,5 +1,5 @@
 lesson: negative-tests
-source_sha256: "73f9d7c20662035bdbfbf6d73267c3bb3be8ef04b61b55366453c657c9d0db54"
+source_sha256: "d67c6e109a696e8b99957c2c2223e24bbc55028b962fe31a54230229736eef9c"
 
 sections:
 
@@ -181,16 +181,18 @@ sections:
     - title: "Both controls get read before the extract's ring means anything"
       code: 0
       bullets:
-        - "Four conditions, ten plates each: extract, vehicle only, standard antibiotic, extract at 20% ethanol."
-        - "Watch the vehicle mean: under 1 mm passes, above it the solvent is doing work."
-        - "Watch the positive control: a flat reading means the assay cannot detect anything."
+        - "Five conditions, ten plates each, every ring read as a diameter with the 6 mm disk included."
+        - "The size of solvent ring that would matter, 1 mm, is fixed before any plate is read."
+        - "Each control is reported as a difference from the blank disk, with its 95% interval."
         - "A negative control that passes on a broken assay proves nothing."
       note: >
-        Run the block and read the two verdict lines aloud. The fourth condition
-        is the redo at lower solvent, which is what a failed vehicle control
-        sends you back to. A negative control means nothing until you have also
-        seen that the assay can detect something, which is why all four plates
-        are read at once here rather than one at a time.
+        Run the block and read the two interval lines aloud. The vehicle line
+        asks whether a solvent ring big enough to matter is still inside the
+        interval; the antibiotic line only shows the assay answers a strong
+        inhibitor. The last condition is the redo at lower solvent, which is
+        what a failed vehicle control sends you back to. A negative control
+        means nothing until you have also seen that the assay can detect
+        something, which is why every plate is read at once here.
 
   "A seeded simulation":
 

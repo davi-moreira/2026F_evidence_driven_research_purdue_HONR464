@@ -1,5 +1,5 @@
 lesson: ai-as-programmer
-source_sha256: "a75fd101bcbf2126294c6dfcf25ab06788c0231abbef2c5d93ecea1a33261c25"
+source_sha256: "901c16c9f458236d3f704978c6bb21cfc8e4a9ae2509ee270f1dfd7387510f67"
 
 sections:
 
@@ -156,14 +156,16 @@ sections:
       bullets:
         - "You re-anchor to your quantity: the share over every municipality on the state roster."
         - "Unretrievable records get flagged, not dropped."
-        - "At most one in six municipalities is confirmed to post on time."
-        - "For most of the state you simply do not know."
+        - "Only 102 of the 240 municipalities are confirmed to post on time."
+        - "80 never came back, so the true share lies anywhere from 42% to 76%."
+        - "For a third of the state you simply do not know."
       note: >
         The refined prompt says precisely what the earlier one left open, and
-        the picture changes. Keep the chapter's bound on the new number: one in
-        six is the confirmed share, and the rest of the roster is unknown
-        rather than non-compliant. That unknown is a finding you report, not a
-        gap to paper over.
+        the picture changes. Keep the chapter's bounds on the new number: 42%
+        is the confirmed share (102 of 240), 76% is what you would get if
+        every missing town posted on time, and the 80 unretrieved towns are unknown rather
+        than non-compliant. That unknown is a finding you report, not a gap to
+        paper over.
 
     - title: "The tool wrote correct code for the wrong question"
       bullets:

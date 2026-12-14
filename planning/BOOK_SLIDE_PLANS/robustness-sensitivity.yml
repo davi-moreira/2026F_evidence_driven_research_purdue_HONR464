@@ -1,7 +1,7 @@
 # Slide plan — Chapter 24, "Robustness and Sensitivity"
 # Schema and rules: planning/BOOK_SLIDE_PLANS/README.md
 lesson: robustness-sensitivity
-source_sha256: "044756fc2b36034c7c153be6e86c143eb677fb2ddcd9eb77a9a38e961ca1e3d2"
+source_sha256: "d88737fb7bcf7c6e9ef03625722d0f68bd60fc038b0b272d085ee5f92e40317f"
 
 sections:
 
@@ -48,6 +48,7 @@ sections:
       bullets:
         - "You reported an average order value, so recompute it without the wholesale buyer."
         - "You assumed checkout logged every purchase, so ask what a missed two percent does."
+        - "The dividing line: one swaps a choice; the other asks how wrong an unverifiable assumption must be."
         - "An estimate is one number that depends on several choices, and a critic attacks them."
       note: >
         Some fields call the second one a sensitivity analysis, and the two

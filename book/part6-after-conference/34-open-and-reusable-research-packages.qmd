@@ -50,6 +50,16 @@ once.
   reason. Example: every row you dropped, and why.
 - An **AI-use ledger**: every tool, its task, and how you verified its output.
 
+The provenance note's licence is only one of two a capsule carries. A **licence** is a
+statement of the terms on which something may be reused. The data's licence is set by
+whoever published the data: you record it in the provenance note, and it tells you
+whether you may share the file or only point to where it lives. Your package's own
+licence is one you choose, usually a file named `LICENSE` at the top of the folder,
+and it tells a reader what they may do with your code. Example: releasing your code
+under the MIT License lets anyone reuse it, provided they keep your copyright notice.
+If the data's licence forbids redistribution, your package ships the access route
+instead of the file.
+
 Capsules break in boringly predictable ways, which is good news, because a
 predictable failure is a catchable one. Named, they are **the five package sins**: a
 **hard-coded path** that exists only on your machine, a **missing seed** that moves
@@ -99,7 +109,7 @@ The block below is the clean capsule's analysis cell. Every repair the sinful ve
 
 ```python
 import numpy as np, pandas as pd
-SEED = 464                       # sin four, fixed: the seed is pinned
+SEED = 464                       # sin two, fixed: the seed is pinned
 rng = np.random.default_rng(SEED)
 
 # Twelve counties of precinct turnout, with the two data problems the sinful
@@ -110,6 +120,8 @@ precincts = pd.DataFrame({
     "turnout": np.clip(rng.normal(0.44, 0.09, size=300), 0.05, 0.95),
 })
 precincts.loc[17, "precinct"] = precincts.loc[16, "precinct"]     # the duplicate
+# turnout is ballots / registered voters, so a precinct whose registration
+# count is missing has no turnout either: the gap shows up in this column
 precincts.loc[rng.choice(300, 14, replace=False), "turnout"] = np.nan
 
 deduped = precincts.drop_duplicates("precinct")
@@ -122,7 +134,7 @@ lo, hi = np.percentile(boot, [2.5, 97.5])
 
 print(f"precincts loaded         : {len(precincts)}")
 print(f"duplicate names removed  : {len(precincts) - len(deduped)}")
-print(f"registrations missing    : {missing} (reported, not silently dropped)")
+print(f"registrations missing    : {missing} (turnout undefined; reported, not dropped)")
 print(f"share below 40% turnout  : {below*100:.1f}% [{lo*100:.1f}%, {hi*100:.1f}%]")
 print("\nrerun this cell: the interval does not move, because the seed is")
 print("pinned and every repair above happens in code a clean run repeats")

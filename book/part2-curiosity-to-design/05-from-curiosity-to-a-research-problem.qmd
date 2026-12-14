@@ -254,8 +254,12 @@ have to give when someone asks why this problem and not another.
    *After running, verify:* open each source before you trust it. This counters
    **confident fabrication**, where a fluent answer cites a real-sounding study that
    does not exist.
-5. Write a second candidate problem from the same curiosity and scope it the same way.
-   Then choose between them, and write one sentence on why the other one lost.
+5. Write a second candidate problem from the same curiosity. If none comes to you,
+   the prompt below widens the curiosity into options: take at most one of its rows,
+   rewrite it in your own words, and treat that as your second candidate. Put it
+   through the same checks as the first: the funnel (step 2), the ownership test
+   (step 3), and the three scores (step 4). Then choose between the two, and write
+   one sentence on why the other one lost.
 
    **Widen a curiosity into candidates you check:**
 

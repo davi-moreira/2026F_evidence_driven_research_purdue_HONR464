@@ -484,16 +484,18 @@ Chapter 22 · A worked example
 
 - You re-anchor to your quantity: the share over every municipality on the state roster.
 - Unretrievable records get flagged, not dropped.
-- At most one in six municipalities is confirmed to post on time.
-- For most of the state you simply do not know.
+- Only 102 of the 240 municipalities are confirmed to post on time.
+- 80 never came back, so the true share lies anywhere from 42% to 76%.
+- For a third of the state you simply do not know.
 
 :::::
 
 ::: {.notes}
 
 The refined prompt says precisely what the earlier one left open, and the
-picture changes. Keep the chapter's bound on the new number: one in six is the
-confirmed share, and the rest of the roster is unknown rather than
+picture changes. Keep the chapter's bounds on the new number: 42% is the
+confirmed share (102 of 240), 76% is what you would get if every missing town
+posted on time, and the 80 unretrieved towns are unknown rather than
 non-compliant. That unknown is a finding you report, not a gap to paper over.
 
 :::
@@ -563,6 +565,7 @@ print(f"turn one, portal cities only        : {portal_only*100:.0f}%")
 print(f"the same after .dropna()            : {after_dropna*100:.0f}%")
 print(f"whole roster, unretrievable flagged : between "
       f"{worst_case*100:.0f}% and {best_case*100:.0f}%")
+print(f"confirmed on time                   : {(on_time & scraped).sum()} of {roster}")
 print(f"records the scraper never returned  : {(~scraped).sum()} of {roster}")
 print("\nthe clean run was never wrong about its own rows. it was answering")
 print("a different question than the one you asked")

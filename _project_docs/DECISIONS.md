@@ -5966,3 +5966,69 @@ updated (Wednesday start, thirty minutes, the new confirmation wording).
 **Open for Davi.** The folder's end date equals its due date, so the seven-day
 half-credit window of the participation rule cannot be used through it unless the end
 date is extended.
+
+## D98 — The student-reported EDR|AI errors credited on 2026-12-14 are fixed in the English book (2026-12-14)
+
+**Context.** On 2026-12-14 Davi credited the materials extra credit (D94) from a
+validation pass that ran every reported chapter's code (SEED = 464) and checked the
+text as it stood at report time (private record:
+`_adm/student_research/2026Fall/reviews/2026-12-14_extra_credit_issue_validation.md`).
+Ch. 4 (`7a14d6d`) and Ch. 1 step 8 (`f824f9d`) were already fixed. Eight items were
+still in the book at HEAD. All eight are fixed here, in the English edition only (the
+PT/ES translations stay frozen, D36, and the items join their resync backlog).
+
+**Fixed.**
+1. **Ch. 22 §22.3** said "at most one in six municipalities is *confirmed* to post on
+   time" and "for most of the state you simply do not know". The chapter's own code
+   gives 102 of 240 confirmed (printed 42%), a 42% to 76% range, and 80 of 240
+   unretrieved (a third). The prose now states those numbers, and the block prints the
+   confirmed count. The data were not touched: the text moved to the evidence, as in
+   `7a14d6d`.
+2. **Ch. 25 §25.3** decided PASS/FAIL with cutoffs it never explained (vehicle < 1 mm,
+   antibiotic > 5 mm), against its own "never a pass line" and its warning that an
+   assay which detects a strong antibiotic can still miss a 1 mm shift. The block now
+   fixes the size of solvent effect that would matter *before* any plate is read, adds
+   a blank disk, and reports each control as a difference from the blank with a 95%
+   interval (t multiplier, ten plates). No verdict is printed.
+3. **Ch. 25 measurement scale.** The worked example read a no-effect disk as 0.0 mm
+   (ring width); the simulation read 6.3 mm (zone diameter, disk included). Both now use
+   the diameter with the 6 mm disk included, stated in the prose; the clip at zero and
+   the 1.2 mm noise (wider than the simulation's) are gone. The simulation and its
+   figure are unchanged.
+4. **Ch. 32 §32.3** used overlapping 95% intervals on two means as the reason a gap
+   "might be noise", and the code's only test was `intervals overlap`. The prose now says
+   overlap does not settle it and gives the interval on the gap itself (3.2 points,
+   95% interval -2.2 to +8.6); the code prints it; the honest headline quotes it.
+5. **Ch. 1 §1.5 step 5** said "scope it the same way" with no antecedent, then gave a
+   prompt for five candidates after asking the reader to choose between two. The step
+   now names steps 2 to 4 as the checks, and the prompt is offered as a pool from which
+   at most one row becomes the second candidate.
+6. **Ch. 16 §16.3** justified the forbidden sentence as a "causal, deployable claim the
+   design never tested", mixing identification with reach. It now says the random slot
+   identifies the effect for one probe track in these sessions, and the sentence fails
+   on reach, not on identification.
+7. **Ch. 24 §24.2** said people mix up robustness and sensitivity checks but never gave
+   the dividing line. One paragraph now does: a robustness check swaps one defensible
+   choice for another; a sensitivity check asks how wrong an unverifiable assumption
+   must be before the conclusion changes.
+8. **Ch. 37.** (a) §37.3's code set missing values in `turnout` while the comment,
+   output and text spoke of missing registrations: a comment now says turnout is
+   ballots over registered voters, so a missing registration count leaves turnout
+   undefined, and the printed label says so. (b) Milestone 11 asks for a package
+   "licence" the chapter never explained: §37.2 now defines **licence** and separates the
+   data's licence (recorded in the provenance note; decides whether the file may be
+   shared) from the package's own `LICENSE`. (c) The code comment that called the pinned
+   seed "sin four" now says "sin two", matching the chapter's list (found during
+   validation, not a student report).
+
+**Propagated.** The seven affected slide plans were reread, revised where their text
+repeated the old claims (ai-as-programmer, negative-tests, research-posters,
+experimental-descriptive, robustness-sensitivity, research-packages; curiosity-to-problem
+needed no change because step 5 sits in the builder-owned "It is your turn"), and
+restamped. Studio decks 01, 05, 07, 08, 10 and 11 rebuilt from the book; companion
+notebooks and `_iyt-rubrics.qmd` regenerated. No course notebook, milestone brief, weight
+or date changes.
+
+**Left open (validation findings, not student reports).** Ch. 17 says the contract runs
+"in fixed order" but gives two orders; the Ch. 1 companion notebook asks for seven log
+fields where the chapter asks for four.

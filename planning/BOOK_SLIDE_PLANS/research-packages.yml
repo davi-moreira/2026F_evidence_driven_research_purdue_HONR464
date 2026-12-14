@@ -1,7 +1,7 @@
 # Slide plan — Chapter 37, "Open and Reusable Research Packages"
 # Schema and rules: planning/BOOK_SLIDE_PLANS/README.md
 lesson: research-packages
-source_sha256: "9060361c4c947f22ca0c3c07b07f976a090028d6fe06ae03b2b34154b845980b"
+source_sha256: "3406138042fc3c8e1c8262282d200ff0bffae8b01f3c3d42aae85bce3cbd8816"
 
 sections:
 
@@ -67,6 +67,20 @@ sections:
         464 feeding each resample; every row you dropped, and why. The list is
         short on purpose, so nobody can claim they did not know what to
         assemble. Ask which of the five their own project currently has.
+
+    - title: "A capsule carries two licences, and you write only one of them"
+      lead: "**Licence:** a statement of the terms on which something may be reused."
+      bullets:
+        - "The data's licence is set by its publisher; you record it in the provenance note."
+        - "It tells you whether you may share the file or only point to where it lives."
+        - "Your package's own licence is yours to choose, usually a `LICENSE` file at the top."
+        - "Example: code under the MIT License may be reused by anyone who keeps your copyright notice."
+      note: >
+        The provenance note's licence and the package's licence are easy to
+        conflate, and a milestone that asks for "a licence" means the second.
+        Make the room say which one each bullet is about. Close on the practical
+        consequence: if the data's licence forbids redistribution, the package
+        ships the access route instead of the file.
 
     - title: "Capsules break in five predictable ways, and predictable means catchable"
       bullets:
@@ -166,7 +180,7 @@ sections:
       bullets:
         - "Every repair the sinful version did by hand happens here in code."
         - "Watch the duplicate-name count: removed by a line, not by an edit."
-        - "Missing registrations are reported, not silently dropped."
+        - "A missing registration count leaves turnout undefined; the gap is reported, not dropped."
         - "The seed is pinned, so the bootstrap interval is identical on every run."
       code: 0
       note: >

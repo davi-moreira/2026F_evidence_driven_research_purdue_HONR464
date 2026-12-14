@@ -296,6 +296,7 @@ Chapter 24 · The concept
 
 - You reported an average order value, so recompute it without the wholesale buyer.
 - You assumed checkout logged every purchase, so ask what a missed two percent does.
+- The dividing line: one swaps a choice; the other asks how wrong an unverifiable assumption must be.
 - An estimate is one number that depends on several choices, and a critic attacks them.
 
 :::::
@@ -1230,9 +1231,9 @@ Chapter 25 · A worked example
 
 ::::: {.slide-body}
 
-- Four conditions, ten plates each: extract, vehicle only, standard antibiotic, extract at 20% ethanol.
-- Watch the vehicle mean: under 1 mm passes, above it the solvent is doing work.
-- Watch the positive control: a flat reading means the assay cannot detect anything.
+- Five conditions, ten plates each, every ring read as a diameter with the 6 mm disk included.
+- The size of solvent ring that would matter, 1 mm, is fixed before any plate is read.
+- Each control is reported as a difference from the blank disk, with its 95% interval.
 - A negative control that passes on a broken assay proves nothing.
 
 ```python
@@ -1240,25 +1241,42 @@ import numpy as np, pandas as pd
 SEED = 464
 rng = np.random.default_rng(SEED)
 
-# Zone of inhibition (mm) on identical plates, ten replicates each.
+from scipy import stats
+
+# Zone of inhibition: diameter of the clear area (mm), the 6 mm disk included,
+# so a disk that does nothing reads about its own width. Ten plates each.
 conditions = {
+    "blank disk (nothing added)": 6.3,      # the reference every ring is read against
     "plant extract in 70% ethanol": 14.0,   # what you want to claim
-    "vehicle only (70% ethanol)": 0.0,      # negative control: must be bare
+    "vehicle only (70% ethanol)": 6.3,      # negative control: should match the blank
     "standard antibiotic": 22.0,            # positive control: must show a ring
     "extract in 20% ethanol": 11.5,         # the redo at lower solvent
 }
-plates = {c: np.clip(rng.normal(mu, 1.2, size=10), 0, None)
-          for c, mu in conditions.items()}
+plates = {c: rng.normal(mu, 0.5, size=10) for c, mu in conditions.items()}
 print(pd.DataFrame({"condition": list(plates),
                     "mean zone (mm)": [v.mean().round(1) for v in plates.values()],
                     "max zone (mm)": [v.max().round(1) for v in plates.values()]})
       .to_string(index=False))
 
-vehicle, positive = plates["vehicle only (70% ethanol)"], plates["standard antibiotic"]
-print(f"\nnegative control ring : {vehicle.mean():.1f} mm  -> "
-      f"{'PASS' if vehicle.mean() < 1 else 'FAIL, the solvent is doing work'}")
-print(f"positive control ring : {positive.mean():.1f} mm  -> "
-      f"{'PASS' if positive.mean() > 5 else 'FAIL, the assay cannot detect anything'}")
+# Decided BEFORE reading any plate: a solvent ring this wide would change
+# what you could say about the extract's ring, about 8 mm past the blank.
+matters = 1.0   # mm
+
+def minus_blank(name):
+    a, b = plates[name], plates["blank disk (nothing added)"]
+    diff = a.mean() - b.mean()
+    se = np.sqrt(a.var(ddof=1) / a.size + b.var(ddof=1) / b.size)
+    mult = stats.t.ppf(0.975, a.size + b.size - 2)   # ten plates: wider than 1.96
+    return diff, diff - mult * se, diff + mult * se
+
+d, lo, hi = minus_blank("vehicle only (70% ethanol)")
+print(f"\nvehicle minus blank    : {d:+.2f} mm, 95% interval {lo:+.2f} to {hi:+.2f}")
+print(f"  a {matters:.0f} mm solvent ring is "
+      f"{'above the whole interval' if hi < matters else 'still inside the interval'}")
+d, lo, hi = minus_blank("standard antibiotic")
+print(f"antibiotic minus blank : {d:+.2f} mm, 95% interval {lo:+.2f} to {hi:+.2f}")
+print("  the assay answers a strong inhibitor. whether it could see a 1 mm")
+print("  solvent ring is the width of the vehicle interval, not this line")
 print("\nboth controls must be read before the extract's ring means anything.")
 print("a negative control that passes on a broken assay proves nothing")
 ```
@@ -1267,11 +1285,13 @@ print("a negative control that passes on a broken assay proves nothing")
 
 ::: {.notes}
 
-Run the block and read the two verdict lines aloud. The fourth condition is
-the redo at lower solvent, which is what a failed vehicle control sends you
-back to. A negative control means nothing until you have also seen that the
-assay can detect something, which is why all four plates are read at once here
-rather than one at a time.
+Run the block and read the two interval lines aloud. The vehicle line asks
+whether a solvent ring big enough to matter is still inside the interval; the
+antibiotic line only shows the assay answers a strong inhibitor. The last
+condition is the redo at lower solvent, which is what a failed vehicle control
+sends you back to. A negative control means nothing until you have also seen
+that the assay can detect something, which is why every plate is read at once
+here.
 
 :::
 

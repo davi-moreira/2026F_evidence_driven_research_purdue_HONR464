@@ -76,10 +76,13 @@ isolates the pull of position alone. The estimand is the shelf's **attention
 curve**: how much each rank commands, described for these sessions.
 
 Here is where the decision bites. Inside the study there truly is a causal effect
-of slot on clicks, but the team's question was descriptive, and the honest report
-says so: "for these sessions, slot 1 drew about three times the plays of slot 5, at
-equal quality." The forbidden sentence is "promoting tracks to slot 1 will triple
-their plays," because that is a causal, deployable claim the design never tested.
+of slot on clicks, and the random slot is what identifies it, for this one probe
+track in these sessions. But the team's question was descriptive, and the honest
+report says so: "for these sessions, slot 1 drew about three times the plays of
+slot 5, at equal quality." The forbidden sentence is "promoting tracks to slot 1 will
+triple their plays." It fails on reach, not on identification: it carries an effect
+measured on one fixed probe track to every track the team might promote, in a
+deployment the study never ran.
 And before trusting even the descriptive number, the team guards against two
 artifacts by design: a demand effect if the probe looks like an ad, and an
 instrument effect if slot 1's larger art or a slot-keyed logger inflates the

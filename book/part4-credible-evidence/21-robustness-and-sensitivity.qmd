@@ -48,6 +48,12 @@ fields call a **sensitivity analysis**, is deliberately changing an assumption t
 far the answer moves [@rosenbaum2002observational]. Example: you assumed the checkout system logged every purchase, so
 you ask how much your result would shift if it quietly missed two percent of them.
 
+The dividing line is what you change. A robustness check swaps one analysis choice for
+another you would have been just as willing to report, and asks whether the answer
+survives the swap. A sensitivity check keeps the analysis and questions an assumption
+your data cannot verify, then asks how wrong that assumption would have to be before
+your conclusion changes.
+
 Both attacks aim at the same target, the **headline estimate**: the single number that
 stands in for your whole finding. You attack it from four handles, and any honest plan
 turns one or more of them. The **sample** is which data you keep. The **measurement** is

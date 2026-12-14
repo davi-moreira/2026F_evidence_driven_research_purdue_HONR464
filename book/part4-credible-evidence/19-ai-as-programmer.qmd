@@ -104,9 +104,11 @@ describes the best-resourced cities with their worst records deleted.
 
 **Turn three.** You re-anchor to your **quantity of interest**: the share over *every*
 municipality on the state roster, with unretrievable records flagged instead of dropped.
-You refine the prompt to say precisely that, run again, and the picture changes. At most
-one in six municipalities is *confirmed* to post on time, and for most of the state you
-simply do not know. That "do not know" is a finding, not a gap to paper over.
+You refine the prompt to say precisely that, run again, and the picture changes. Only
+102 of the 240 municipalities are *confirmed* to post on time. Another 80 never came
+back from the scraper, so the true share lies anywhere from 42% to 76%, and for a third
+of the state you simply do not know. That "do not know" is a finding, not a
+gap to paper over.
 
 Now notice what would have happened if an agentic tool had run all three turns on its
 own. It would have handed you the polished 95% with a confident paragraph, and the
@@ -140,6 +142,7 @@ print(f"turn one, portal cities only        : {portal_only*100:.0f}%")
 print(f"the same after .dropna()            : {after_dropna*100:.0f}%")
 print(f"whole roster, unretrievable flagged : between "
       f"{worst_case*100:.0f}% and {best_case*100:.0f}%")
+print(f"confirmed on time                   : {(on_time & scraped).sum()} of {roster}")
 print(f"records the scraper never returned  : {(~scraped).sum()} of {roster}")
 print("\nthe clean run was never wrong about its own rows. it was answering")
 print("a different question than the one you asked")

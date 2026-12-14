@@ -1,7 +1,7 @@
 # Slide plan — Chapter 16, "Experimental Descriptive Research"
 # Schema and rules: planning/BOOK_SLIDE_PLANS/README.md
 lesson: experimental-descriptive
-source_sha256: "76d56819bace6e5a87029ec0ee90e598fbbd00f4bf755ccbee90e4e6330d4229"
+source_sha256: "f707309bbf4ab204c2da201aac551941a85f2d897dbc90306654d5e29ed7ba63"
 
 sections:
 
@@ -131,10 +131,14 @@ sections:
           Honest: "for these sessions, slot 1 drew about three times the plays of
           slot 5, at equal quality."
         - 'Forbidden: "promoting tracks to slot 1 will triple their plays."'
-        - "The second sentence is causal and deployable, and the design never tested it."
+        - "The random slot identifies the effect, for one probe track in these sessions."
+        - "The forbidden sentence fails on reach, not on identification."
       note: >
         Slot really does move clicks inside the experiment, so the temptation to
-        write the deployable sentence is strong and feels earned. Slow down here.
+        write the deployable sentence is strong and feels earned. Slow down here,
+        and keep two questions apart: did the design identify a causal effect
+        (yes, for this probe in these sessions), and how far does it reach (not
+        to every track the team might promote, in a deployment it never ran).
         The design put one fixed probe track through six slots, so it never varied
         which track goes on top, and it cannot say what promoting a different
         track would do. The question asked how much position pulls, and that is

@@ -80,28 +80,31 @@ You are presenting a business-analytics project comparing two versions of an onl
 store's checkout page. The outcome is the **completion rate**, the share of shoppers
 who start checkout and finish the purchase. Across weekly samples, Version A gives a
 mean completion rate of 71 percent and Version B a mean of 74. The 95% interval on
-each mean is about ±4 percentage points, so the two intervals overlap. Your first
+each mean is about ±4 percentage points. That the two intervals overlap does not settle
+whether the gap is real, because two intervals can overlap while the gap between them
+is clearly not zero. The interval that answers the question is the one on the gap
+itself, and here it runs from about -2 to +9 points, which includes zero. Your first
 draft draws a bar chart with the y-axis running 70 to 76, titles it "Version B BOOSTS
 completion," and colors the bars red and green.
 
 Now run the decision. **Figure honesty:** the real gap is 3 points, but on an axis
 floored at 70 the taller bar is drawn four times the height of the shorter one, so
 the picture claims a landslide the data never delivered. **Uncertainty on the
-page:** the intervals overlap, so a difference the figure sells as decisive might be
-noise, and nothing on the board shows it. **Claim boundary:** "BOOSTS" is a
-decisive, causal verb for a three-point, overlapping gap. **Accessibility:** told
+page:** the gap's own interval reaches below zero, so a difference the figure sells
+as decisive might be noise, and nothing on the board shows it. **Claim boundary:**
+"BOOSTS" is a decisive, causal verb for a three-point gap whose interval includes zero. **Accessibility:** told
 apart by red and green alone, the bars carry no information for a color-blind reader,
 and a screen reader reads no value off the image.
 
 The fixed figure keeps every number and changes only the honesty. You run the axis 0
 to 100, print each mean as a label on its bar, draw the ±4-point interval on top,
 separate the bars with a color-blind-safe pair plus a hatch pattern, and soften the
-headline to "Version B completed about 3 points higher, within overlapping intervals."
-Same data, a picture that now tells the truth.
+headline to "Version B completed about 3 points higher (95% interval on the gap: -2 to
++9 points)." Same data, a picture that now tells the truth.
 
 Designing so the message survives a color-blind reader and a grayscale print is a documented requirement, not a courtesy [@crameri2020colour].
 
-The block below computes both means with their intervals and draws the honest version of the figure: a zero baseline, the intervals visible, and a pattern so the bars survive a color-blind reader and a grayscale printer.
+The block below computes both means with their intervals, then the interval on the gap between them, and draws the honest version of the figure: a zero baseline, the intervals visible, and a pattern so the bars survive a color-blind reader and a grayscale printer.
 
 ```python
 import numpy as np, pandas as pd
@@ -116,7 +119,11 @@ means = np.array([a.mean(), b.mean()]) * 100
 ci = np.array([1.96 * v.std(ddof=1) / np.sqrt(weeks) for v in (a, b)]) * 100
 print(f"Version A: {means[0]:.0f}% ± {ci[0]:.0f}   "
       f"Version B: {means[1]:.0f}% ± {ci[1]:.0f}   gap {means[1]-means[0]:.0f} pts")
-print(f"intervals overlap: {means[0] + ci[0] > means[1] - ci[1]}")
+# overlapping bars are not the test: the interval on the GAP is
+gap = means[1] - means[0]
+se_gap = np.sqrt(a.var(ddof=1) / weeks + b.var(ddof=1) / weeks) * 100
+print(f"gap B - A: {gap:.1f} pts, 95% interval "
+      f"{gap - 1.96 * se_gap:.1f} to {gap + 1.96 * se_gap:.1f}")
 
 # the honest figure: zero baseline, intervals drawn, pattern not colour alone
 fig, ax = plt.subplots(figsize=(4.2, 3.2))

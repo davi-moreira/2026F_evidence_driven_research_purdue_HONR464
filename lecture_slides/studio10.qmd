@@ -451,7 +451,7 @@ figure, one at a time.
 :::
 
 
-## 71 percent against 74, with intervals that overlap {data-menu-title="Ch 32 · 71 percent against 74, with intervals that overlap"}
+## 71 percent against 74, and a gap whose interval includes zero {data-menu-title="Ch 32 · 71 percent against 74, and a gap whose interval includes zero"}
 
 ::: {.kicker}
 
@@ -464,17 +464,19 @@ Chapter 32 · A worked example
 - A business-analytics project comparing two versions of an online store checkout page.
 - **Completion rate:** the share of shoppers who start checkout and finish the purchase.
 - Across weekly samples Version A means 71 percent, Version B means 74.
-- The 95% interval on each mean is about ±4 points, so the two overlap.
+- The 95% interval on each mean is about ±4 points.
+- Overlap is not the test: the interval on the gap itself runs from about -2 to +9 points.
 
 :::::
 
 ::: {.notes}
 
 Set the numbers down before you show the draft figure, so the room holds the
-evidence in mind and meets the picture second. Three points of difference with
-intervals of roughly four points either side is the whole tension of the
-example. Ask what headline that evidence licenses, then show them what the
-first draft actually said.
+evidence in mind and meets the picture second. Two intervals can overlap while
+the gap between them is clearly not zero, so the chapter reads the interval on
+the gap, and that one includes zero. That is the whole tension of the example.
+Ask what headline that evidence licenses, then show them what the first draft
+actually said.
 
 :::
 
@@ -490,8 +492,8 @@ Chapter 32 · A worked example
 ::::: {.slide-body}
 
 - Figure honesty: on an axis floored at 70, the taller bar is drawn four times the shorter.
-- Uncertainty: the intervals overlap, and nothing on the board shows it.
-- Claim boundary: "BOOSTS" is a decisive, causal verb for a three-point, overlapping gap.
+- Uncertainty: the gap's own interval reaches below zero, and nothing on the board shows it.
+- Claim boundary: "BOOSTS" is a decisive, causal verb for a three-point gap whose interval includes zero.
 - Accessibility: told apart by red and green alone, with no value a screen reader can read.
 
 :::::
@@ -521,7 +523,7 @@ Chapter 32 · A worked example
 - Run the axis 0 to 100 and print each mean as a label on its bar.
 - Draw the ±4-point interval on top of the bar it belongs to.
 - Separate the bars with a color-blind-safe pair plus a hatch pattern.
-- Rewrite the headline: "Version B completed about 3 points higher, within overlapping intervals."
+- Headline: "Version B completed about 3 points higher (95% interval on the gap: -2 to +9 points)."
 
 :::::
 
@@ -546,7 +548,7 @@ Chapter 32 · A worked example
 
 ::::: {.slide-body}
 
-- Watch the printed gap in points, then the overlap line that follows it.
+- Watch the printed means, then the gap in points with its own 95% interval.
 - The axis is fixed 0 to 100, so bar heights match the numbers they report.
 - Each bar carries its value, its interval, and a hatch that survives grayscale.
 
@@ -563,7 +565,11 @@ means = np.array([a.mean(), b.mean()]) * 100
 ci = np.array([1.96 * v.std(ddof=1) / np.sqrt(weeks) for v in (a, b)]) * 100
 print(f"Version A: {means[0]:.0f}% ± {ci[0]:.0f}   "
       f"Version B: {means[1]:.0f}% ± {ci[1]:.0f}   gap {means[1]-means[0]:.0f} pts")
-print(f"intervals overlap: {means[0] + ci[0] > means[1] - ci[1]}")
+# overlapping bars are not the test: the interval on the GAP is
+gap = means[1] - means[0]
+se_gap = np.sqrt(a.var(ddof=1) / weeks + b.var(ddof=1) / weeks) * 100
+print(f"gap B - A: {gap:.1f} pts, 95% interval "
+      f"{gap - 1.96 * se_gap:.1f} to {gap + 1.96 * se_gap:.1f}")
 
 # the honest figure: zero baseline, intervals drawn, pattern not colour alone
 fig, ax = plt.subplots(figsize=(4.2, 3.2))
@@ -583,10 +589,10 @@ plt.show()
 ::: {.notes}
 
 Run it with SEED = 464 so everyone sees the same two means and the same
-intervals. The printout is the point of the cell: it states the gap and
-whether the intervals overlap, which are the two facts the honest headline is
-built from. Then read the plotting lines as the four audits turned into code,
-and ask which line you would have to delete to get the dishonest draft back.
+intervals. The printout is the point of the cell: it states the gap and the
+interval on that gap, which are the two facts the honest headline is built
+from. Then read the plotting lines as the four audits turned into code, and
+ask which line you would have to delete to get the dishonest draft back.
 
 :::
 
