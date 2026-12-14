@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -820,6 +820,7 @@ div.csl-indent {
 <h2 data-number="24.2" class="anchored" data-anchor-id="the-concept"><span class="header-section-number">24.2</span> The concept</h2>
 <p>An <strong>estimate</strong> is not one number. It is one number that depends on several choices, and a critic attacks the choices. So you attack them first. Two named attacks do this work, and people mix them up constantly.</p>
 <p>A <strong>robustness check</strong> is re-running the same finding under a different but equally defensible choice, to see whether the answer stays. Example: you reported an average order value, so you also compute it after dropping the one account that turned out to be a wholesale buyer, and confirm the story holds. A <strong>sensitivity check</strong>, which some fields call a <strong>sensitivity analysis</strong>, is deliberately changing an assumption to see how far the answer moves <span class="citation" data-cites="rosenbaum2002observational">(<a href="#ref-rosenbaum2002observational" role="doc-biblioref">Rosenbaum 2002</a>)</span>. Example: you assumed the checkout system logged every purchase, so you ask how much your result would shift if it quietly missed two percent of them.</p>
+<p>The dividing line is what you change. A robustness check swaps one analysis choice for another you would have been just as willing to report, and asks whether the answer survives the swap. A sensitivity check keeps the analysis and questions an assumption your data cannot verify, then asks how wrong that assumption would have to be before your conclusion changes.</p>
 <p>Both attacks aim at the same target, the <strong>headline estimate</strong>: the single number that stands in for your whole finding. You attack it from four handles, and any honest plan turns one or more of them. The <strong>sample</strong> is which data you keep. The <strong>measurement</strong> is how you turn a concept into a number. The <strong>specification</strong> is the bundle of modeling choices behind the estimate. The <strong>metric</strong> is the yardstick you report.</p>
 <p>Turning every handle at once and plotting the results gives a <strong>specification curve</strong>: a picture of one estimate under many defensible choices side by side <span class="citation" data-cites="simonsohn2020specification">(<a href="#ref-simonsohn2020specification" role="doc-biblioref">Simonsohn et al. 2020</a>)</span> <span class="citation" data-cites="steegen2016multiverse">(<a href="#ref-steegen2016multiverse" role="doc-biblioref">Steegen et al. 2016</a>)</span>.</p>
 <p>Before anything goes on that curve, it has to pass a gate with three parts. First, every version must test the <strong>same substantive claim</strong>, the one research question the curve is about, such as “does the offer raise shoppers’ spending?” Second, the dots inside one panel must be <strong>commensurable</strong>: measured in the same units, about the same group of people, for the same kind of quantity, so that reading them side by side means something. A choice that changes who is counted, what the outcome means, or what scale it is on does not disqualify the analysis, but it belongs in its own labeled panel, not mixed silently into this one. Third, one rule is strict: no version on this curve may define its group by something the treatment itself could have changed. “Average order value among the shoppers who actually bought something” fails that test, because whether someone bought is downstream of the offer. That comparison may be worth reporting, in its own place, clearly labeled for what it is. It is not another answer to the offer question, and folding it into the curve makes the curve unreadable. (Specialists do define careful causal quantities for post-treatment subgroups, but they need different assumptions and different machinery than a robustness curve; what is ruled out here is treating a raw survivor-style contrast as one more dot.)</p>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -827,7 +827,7 @@ div.csl-indent {
 <section id="a-worked-example" class="level2" data-number="16.3">
 <h2 data-number="16.3" class="anchored" data-anchor-id="a-worked-example"><span class="header-section-number">16.3</span> A worked example</h2>
 <p>A music-streaming team wants to pin down a latent property of its “Recommended for you” shelf: how much of a track’s play count comes from <em>where it sits</em> versus how well it matches the listener. Nobody prints that number anywhere, so they build an instrument. For a random slice of sessions they insert one fixed probe track, identical audio and identical artwork, and assign its shelf position at random across six slots, then record the play rate by slot. Because the track never changes and the slot is dealt by chance, the spread in play rate across slots isolates the pull of position alone. The estimand is the shelf’s <strong>attention curve</strong>: how much each rank commands, described for these sessions.</p>
-<p>Here is where the decision bites. Inside the study there truly is a causal effect of slot on clicks, but the team’s question was descriptive, and the honest report says so: “for these sessions, slot 1 drew about three times the plays of slot 5, at equal quality.” The forbidden sentence is “promoting tracks to slot 1 will triple their plays,” because that is a causal, deployable claim the design never tested. And before trusting even the descriptive number, the team guards against two artifacts by design: a demand effect if the probe looks like an ad, and an instrument effect if slot 1’s larger art or a slot-keyed logger inflates the count. The redesign renders every slot identically and logs impressions server-side.</p>
+<p>Here is where the decision bites. Inside the study there truly is a causal effect of slot on clicks, and the random slot is what identifies it, for this one probe track in these sessions. But the team’s question was descriptive, and the honest report says so: “for these sessions, slot 1 drew about three times the plays of slot 5, at equal quality.” The forbidden sentence is “promoting tracks to slot 1 will triple their plays.” It fails on reach, not on identification: it carries an effect measured on one fixed probe track to every track the team might promote, in a deployment the study never ran. And before trusting even the descriptive number, the team guards against two artifacts by design: a demand effect if the probe looks like an ad, and an instrument effect if slot 1’s larger art or a slot-keyed logger inflates the count. The redesign renders every slot identically and logs impressions server-side.</p>
 <p>Randomizing position while holding the item identical is the standard way to separate presentation from quality in ranked interfaces <span class="citation" data-cites="joachims2005clickthrough">(<a href="#ref-joachims2005clickthrough" role="doc-biblioref">Joachims et al. 2005</a>)</span>.</p>
 <p>The block below deals the probe track’s slot at random and reports the attention curve. The randomization is real; the claim it licenses is still descriptive.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>

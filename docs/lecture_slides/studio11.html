@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Davi Moreira">
   <title>HONR 46400: Evidence-Driven Research (Fall 2026) – HONR 46400 · Evidence-Driven Research</title>
@@ -954,6 +954,36 @@ Davi Moreira
           display:block!important;
       }</style></aside>
 </section>
+<section class="slide level2" data-menu-title="Ch 37 · A capsule carries two licences, and you choose only one of them">
+<h2>A capsule carries two licences, and you choose only one of them</h2>
+<div class="kicker">
+<p>Chapter 37 · The concept</p>
+</div>
+<div class="slide-body">
+<div class="lead">
+<p><strong>Licence:</strong> a statement of the terms on which something may be reused.</p>
+</div>
+<ul>
+<li>The data’s licence is set by its publisher; you record it in the provenance note.</li>
+<li>It tells you whether you may share the file or only point to where it lives.</li>
+<li>Your package’s own licence is yours to choose, usually a <code>LICENSE</code> file at the top.</li>
+<li>Example: code under the MIT License may be reused by anyone who keeps your copyright notice.</li>
+</ul>
+</div>
+<aside class="notes">
+<p>The provenance note’s licence and the package’s licence are easy to conflate, and a milestone that asks for “a licence” means the second. Make the room say which one each bullet is about. Close on the practical consequence: if the data’s licence forbids redistribution, the package ships the access route instead of the file.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section class="slide level2" data-menu-title="Ch 37 · Capsules break in five predictable ways, and predictable means catchable">
 <h2>Capsules break in five predictable ways, and predictable means catchable</h2>
 <div class="kicker">
@@ -1159,11 +1189,11 @@ Davi Moreira
 <ul>
 <li>Every repair the sinful version did by hand happens here in code.</li>
 <li>Watch the duplicate-name count: removed by a line, not by an edit.</li>
-<li>Missing registrations are reported, not silently dropped.</li>
+<li>A missing registration count leaves turnout undefined; the gap is reported, not dropped.</li>
 <li>The seed is pinned, so the bootstrap interval is identical on every run.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">464</span>                       <span class="co"># sin four, fixed: the seed is pinned</span></span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">464</span>                       <span class="co"># sin two, fixed: the seed is pinned</span></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)</span>
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Twelve counties of precinct turnout, with the two data problems the sinful</span></span>
@@ -1174,22 +1204,24 @@ Davi Moreira
 <span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"turnout"</span>: np.clip(rng.normal(<span class="fl">0.44</span>, <span class="fl">0.09</span>, size<span class="op">=</span><span class="dv">300</span>), <span class="fl">0.05</span>, <span class="fl">0.95</span>),</span>
 <span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a>precincts.loc[<span class="dv">17</span>, <span class="st">"precinct"</span>] <span class="op">=</span> precincts.loc[<span class="dv">16</span>, <span class="st">"precinct"</span>]     <span class="co"># the duplicate</span></span>
-<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a>precincts.loc[rng.choice(<span class="dv">300</span>, <span class="dv">14</span>, replace<span class="op">=</span><span class="va">False</span>), <span class="st">"turnout"</span>] <span class="op">=</span> np.nan</span>
-<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a>deduped <span class="op">=</span> precincts.drop_duplicates(<span class="st">"precinct"</span>)</span>
-<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> deduped.turnout.isna().<span class="bu">sum</span>()</span>
-<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a>below <span class="op">=</span> (deduped.turnout <span class="op">&lt;</span> <span class="fl">0.40</span>).<span class="bu">sum</span>() <span class="op">/</span> deduped.turnout.notna().<span class="bu">sum</span>()</span>
-<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a>boot <span class="op">=</span> [(rng.choice(deduped.turnout.dropna(), deduped.turnout.notna().<span class="bu">sum</span>())</span>
-<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a>         <span class="op">&lt;</span> <span class="fl">0.40</span>).mean() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>)]</span>
-<span id="cb2-21"><a aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.percentile(boot, [<span class="fl">2.5</span>, <span class="fl">97.5</span>])</span>
-<span id="cb2-22"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"precincts loaded         : </span><span class="sc">{</span><span class="bu">len</span>(precincts)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-24"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"duplicate names removed  : </span><span class="sc">{</span><span class="bu">len</span>(precincts) <span class="op">-</span> <span class="bu">len</span>(deduped)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-25"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"registrations missing    : </span><span class="sc">{</span>missing<span class="sc">}</span><span class="ss"> (reported, not silently dropped)"</span>)</span>
-<span id="cb2-26"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"share below 40% turnout  : </span><span class="sc">{</span>below<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% [</span><span class="sc">{</span>lo<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%, </span><span class="sc">{</span>hi<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%]"</span>)</span>
-<span id="cb2-27"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">rerun this cell: the interval does not move, because the seed is"</span>)</span>
-<span id="cb2-28"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pinned and every repair above happens in code a clean run repeats"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co"># turnout is ballots / registered voters, so a precinct whose registration</span></span>
+<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a><span class="co"># count is missing has no turnout either: the gap shows up in this column</span></span>
+<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a>precincts.loc[rng.choice(<span class="dv">300</span>, <span class="dv">14</span>, replace<span class="op">=</span><span class="va">False</span>), <span class="st">"turnout"</span>] <span class="op">=</span> np.nan</span>
+<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a>deduped <span class="op">=</span> precincts.drop_duplicates(<span class="st">"precinct"</span>)</span>
+<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> deduped.turnout.isna().<span class="bu">sum</span>()</span>
+<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a>below <span class="op">=</span> (deduped.turnout <span class="op">&lt;</span> <span class="fl">0.40</span>).<span class="bu">sum</span>() <span class="op">/</span> deduped.turnout.notna().<span class="bu">sum</span>()</span>
+<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a aria-hidden="true" tabindex="-1"></a>boot <span class="op">=</span> [(rng.choice(deduped.turnout.dropna(), deduped.turnout.notna().<span class="bu">sum</span>())</span>
+<span id="cb2-22"><a aria-hidden="true" tabindex="-1"></a>         <span class="op">&lt;</span> <span class="fl">0.40</span>).mean() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>)]</span>
+<span id="cb2-23"><a aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.percentile(boot, [<span class="fl">2.5</span>, <span class="fl">97.5</span>])</span>
+<span id="cb2-24"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"precincts loaded         : </span><span class="sc">{</span><span class="bu">len</span>(precincts)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-26"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"duplicate names removed  : </span><span class="sc">{</span><span class="bu">len</span>(precincts) <span class="op">-</span> <span class="bu">len</span>(deduped)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-27"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"registrations missing    : </span><span class="sc">{</span>missing<span class="sc">}</span><span class="ss"> (turnout undefined; reported, not dropped)"</span>)</span>
+<span id="cb2-28"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"share below 40% turnout  : </span><span class="sc">{</span>below<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% [</span><span class="sc">{</span>lo<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%, </span><span class="sc">{</span>hi<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%]"</span>)</span>
+<span id="cb2-29"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">rerun this cell: the interval does not move, because the seed is"</span>)</span>
+<span id="cb2-30"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pinned and every repair above happens in code a clean run repeats"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>Run it twice in front of the room and read the share-and-interval line both times. The interval does not move, and the reason is on screen rather than in anyone’s memory. Every repair the clean capsule made is on the published list of rules for reproducible computational work (Sandve et al.&nbsp;2013). Then say the bound one last time: this cell proves the number is stable, not that the rule producing it was a good one.</p>

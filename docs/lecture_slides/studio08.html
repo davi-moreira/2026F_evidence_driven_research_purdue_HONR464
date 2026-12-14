@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Davi Moreira">
   <title>HONR 46400: Evidence-Driven Research (Fall 2026) – HONR 46400 · Evidence-Driven Research</title>
@@ -394,6 +394,7 @@ Davi Moreira
 <ul>
 <li>You reported an average order value, so recompute it without the wholesale buyer.</li>
 <li>You assumed checkout logged every purchase, so ask what a missed two percent does.</li>
+<li>The dividing line: one swaps a choice; the other asks how wrong an unverifiable assumption must be.</li>
 <li>An estimate is one number that depends on several choices, and a critic attacks them.</li>
 </ul>
 </div>
@@ -1163,39 +1164,48 @@ Davi Moreira
 </div>
 <div class="slide-body">
 <ul>
-<li>Four conditions, ten plates each: extract, vehicle only, standard antibiotic, extract at 20% ethanol.</li>
-<li>Watch the vehicle mean: under 1 mm passes, above it the solvent is doing work.</li>
-<li>Watch the positive control: a flat reading means the assay cannot detect anything.</li>
+<li>Five conditions, ten plates each, every ring read as a diameter with the 6 mm disk included.</li>
+<li>The size of solvent ring that would matter, 1 mm, is fixed before any plate is read.</li>
+<li>Every condition is reported as a difference from the blank disk, with its 95% interval.</li>
 <li>A negative control that passes on a broken assay proves nothing.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">464</span></span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)</span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Zone of inhibition (mm) on identical plates, ten replicates each.</span></span>
-<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> {</span>
-<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"plant extract in 70</span><span class="sc">% e</span><span class="st">thanol"</span>: <span class="fl">14.0</span>,   <span class="co"># what you want to claim</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"vehicle only (70</span><span class="sc">% e</span><span class="st">thanol)"</span>: <span class="fl">0.0</span>,      <span class="co"># negative control: must be bare</span></span>
-<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"standard antibiotic"</span>: <span class="fl">22.0</span>,            <span class="co"># positive control: must show a ring</span></span>
-<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"extract in 20</span><span class="sc">% e</span><span class="st">thanol"</span>: <span class="fl">11.5</span>,         <span class="co"># the redo at lower solvent</span></span>
-<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a>plates <span class="op">=</span> {c: np.clip(rng.normal(mu, <span class="fl">1.2</span>, size<span class="op">=</span><span class="dv">10</span>), <span class="dv">0</span>, <span class="va">None</span>)</span>
-<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span> c, mu <span class="kw">in</span> conditions.items()}</span>
-<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"condition"</span>: <span class="bu">list</span>(plates),</span>
-<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a>                    <span class="st">"mean zone (mm)"</span>: [v.mean().<span class="bu">round</span>(<span class="dv">1</span>) <span class="cf">for</span> v <span class="kw">in</span> plates.values()],</span>
-<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a>                    <span class="st">"max zone (mm)"</span>: [v.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">1</span>) <span class="cf">for</span> v <span class="kw">in</span> plates.values()]})</span>
-<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a>      .to_string(index<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a>vehicle, positive <span class="op">=</span> plates[<span class="st">"vehicle only (70</span><span class="sc">% e</span><span class="st">thanol)"</span>], plates[<span class="st">"standard antibiotic"</span>]</span>
-<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">negative control ring : </span><span class="sc">{</span>vehicle<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> mm  -&gt; "</span></span>
-<span id="cb2-21"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="st">'PASS'</span> <span class="cf">if</span> vehicle<span class="sc">.</span>mean() <span class="op">&lt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">'FAIL, the solvent is doing work'</span><span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-22"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"positive control ring : </span><span class="sc">{</span>positive<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> mm  -&gt; "</span></span>
-<span id="cb2-23"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="st">'PASS'</span> <span class="cf">if</span> positive<span class="sc">.</span>mean() <span class="op">&gt;</span> <span class="dv">5</span> <span class="cf">else</span> <span class="st">'FAIL, the assay cannot detect anything'</span><span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-24"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">both controls must be read before the extract's ring means anything."</span>)</span>
-<span id="cb2-25"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a negative control that passes on a broken assay proves nothing"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">464</span></span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)</span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Zone of inhibition: diameter of the clear area (mm), the 6 mm disk included,</span></span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co"># so a disk that does nothing reads about its own width. Ten plates each.</span></span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> {</span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"blank disk (nothing added)"</span>: <span class="fl">6.3</span>,      <span class="co"># the reference every ring is read against</span></span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"plant extract in 70</span><span class="sc">% e</span><span class="st">thanol"</span>: <span class="fl">14.0</span>,   <span class="co"># what you want to claim</span></span>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"vehicle only (70</span><span class="sc">% e</span><span class="st">thanol)"</span>: <span class="fl">6.3</span>,      <span class="co"># negative control: should match the blank</span></span>
+<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"standard antibiotic"</span>: <span class="fl">22.0</span>,            <span class="co"># positive control: must show a ring</span></span>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"extract in 20</span><span class="sc">% e</span><span class="st">thanol"</span>: <span class="fl">11.5</span>,         <span class="co"># the redo at lower solvent</span></span>
+<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a>plates <span class="op">=</span> {c: rng.normal(mu, <span class="fl">0.5</span>, size<span class="op">=</span><span class="dv">10</span>) <span class="cf">for</span> c, mu <span class="kw">in</span> conditions.items()}</span>
+<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a>blank <span class="op">=</span> plates.pop(<span class="st">"blank disk (nothing added)"</span>)</span>
+<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a><span class="co"># set BEFORE reading any plate: a solvent ring this wide would change your conclusion</span></span>
+<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a>matters <span class="op">=</span> <span class="fl">1.0</span>   <span class="co"># mm</span></span>
+<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"condition                       minus blank   95</span><span class="sc">% i</span><span class="st">nterval"</span>)</span>
+<span id="cb2-21"><a aria-hidden="true" tabindex="-1"></a>ci <span class="op">=</span> {}</span>
+<span id="cb2-22"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c, v <span class="kw">in</span> plates.items():</span>
+<span id="cb2-23"><a aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> v.mean() <span class="op">-</span> blank.mean()</span>
+<span id="cb2-24"><a aria-hidden="true" tabindex="-1"></a>    se <span class="op">=</span> np.sqrt(v.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> v.size <span class="op">+</span> blank.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> blank.size)</span>
+<span id="cb2-25"><a aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> stats.t.ppf(<span class="fl">0.975</span>, v.size <span class="op">+</span> blank.size <span class="op">-</span> <span class="dv">2</span>)   <span class="co"># ten plates: wider than 1.96</span></span>
+<span id="cb2-26"><a aria-hidden="true" tabindex="-1"></a>    ci[c] <span class="op">=</span> (d <span class="op">-</span> m <span class="op">*</span> se, d <span class="op">+</span> m <span class="op">*</span> se)</span>
+<span id="cb2-27"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">:30s}</span><span class="ss"> </span><span class="sc">{</span>d<span class="sc">:+8.2f}</span><span class="ss"> mm   </span><span class="sc">{</span>ci[c][<span class="dv">0</span>]<span class="sc">:+.2f}</span><span class="ss"> to </span><span class="sc">{</span>ci[c][<span class="dv">1</span>]<span class="sc">:+.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-28"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a aria-hidden="true" tabindex="-1"></a>hi <span class="op">=</span> ci[<span class="st">"vehicle only (70</span><span class="sc">% e</span><span class="st">thanol)"</span>][<span class="dv">1</span>]</span>
+<span id="cb2-30"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">a </span><span class="sc">{</span>matters<span class="sc">:.0f}</span><span class="ss"> mm solvent ring is "</span></span>
+<span id="cb2-31"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="st">'above the whole vehicle interval'</span> <span class="cf">if</span> hi <span class="op">&lt;</span> matters <span class="cf">else</span> <span class="st">'still inside it'</span><span class="sc">}</span><span class="ss">."</span>)</span>
+<span id="cb2-32"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the antibiotic row shows the assay answers a strong inhibitor; whether it"</span>)</span>
+<span id="cb2-33"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"could see a 1 mm solvent ring is the width of the vehicle row, not that row."</span>)</span>
+<span id="cb2-34"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a negative control that passes on a broken assay proves nothing"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
-<p>Run the block and read the two verdict lines aloud. The fourth condition is the redo at lower solvent, which is what a failed vehicle control sends you back to. A negative control means nothing until you have also seen that the assay can detect something, which is why all four plates are read at once here rather than one at a time.</p>
+<p>Run the block and read the vehicle and antibiotic rows aloud. The vehicle row asks whether a solvent ring big enough to matter is still inside its interval; the antibiotic row only shows the assay answers a strong inhibitor. The last condition is the redo at lower solvent, which is what a failed vehicle control sends you back to. A negative control means nothing until you have also seen that the assay can detect something, which is why every plate is read at once here.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

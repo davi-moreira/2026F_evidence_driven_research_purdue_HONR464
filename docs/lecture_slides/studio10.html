@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Davi Moreira">
   <title>HONR 46400: Evidence-Driven Research (Fall 2026) – HONR 46400 · Evidence-Driven Research</title>
@@ -517,8 +517,8 @@ Davi Moreira
           display:block!important;
       }</style></aside>
 </section>
-<section class="slide level2" data-menu-title="Ch 32 · 71 percent against 74, with intervals that overlap">
-<h2>71 percent against 74, with intervals that overlap</h2>
+<section class="slide level2" data-menu-title="Ch 32 · 71 percent against 74, and a gap whose interval includes zero">
+<h2>71 percent against 74, and a gap whose interval includes zero</h2>
 <div class="kicker">
 <p>Chapter 32 · A worked example</p>
 </div>
@@ -527,11 +527,12 @@ Davi Moreira
 <li>A business-analytics project comparing two versions of an online store checkout page.</li>
 <li><strong>Completion rate:</strong> the share of shoppers who start checkout and finish the purchase.</li>
 <li>Across weekly samples Version A means 71 percent, Version B means 74.</li>
-<li>The 95% interval on each mean is about ±4 points, so the two overlap.</li>
+<li>The 95% interval on each mean is about ±4 points.</li>
+<li>Overlap is not the test: the interval on the gap itself runs from about -2 to +9 points.</li>
 </ul>
 </div>
 <aside class="notes">
-<p>Set the numbers down before you show the draft figure, so the room holds the evidence in mind and meets the picture second. Three points of difference with intervals of roughly four points either side is the whole tension of the example. Ask what headline that evidence licenses, then show them what the first draft actually said.</p>
+<p>Set the numbers down before you show the draft figure, so the room holds the evidence in mind and meets the picture second. Two intervals can overlap while the gap between them is clearly not zero, so the chapter reads the interval on the gap, and that one includes zero. That is the whole tension of the example. Ask what headline that evidence licenses, then show them what the first draft actually said.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -552,8 +553,8 @@ Davi Moreira
 <div class="slide-body">
 <ul>
 <li>Figure honesty: on an axis floored at 70, the taller bar is drawn four times the shorter.</li>
-<li>Uncertainty: the intervals overlap, and nothing on the board shows it.</li>
-<li>Claim boundary: “BOOSTS” is a decisive, causal verb for a three-point, overlapping gap.</li>
+<li>Uncertainty: the gap’s own interval reaches below zero, and nothing on the board shows it.</li>
+<li>Claim boundary: “BOOSTS” is a decisive, causal verb for a three-point gap whose interval includes zero.</li>
 <li>Accessibility: told apart by red and green alone, with no value a screen reader can read.</li>
 </ul>
 </div>
@@ -581,7 +582,7 @@ Davi Moreira
 <li>Run the axis 0 to 100 and print each mean as a label on its bar.</li>
 <li>Draw the ±4-point interval on top of the bar it belongs to.</li>
 <li>Separate the bars with a color-blind-safe pair plus a hatch pattern.</li>
-<li>Rewrite the headline: “Version B completed about 3 points higher, within overlapping intervals.”</li>
+<li>Headline: “Version B completed about 3 points higher (95% interval on the gap: -2 to +9 points).”</li>
 </ul>
 </div>
 <aside class="notes">
@@ -605,7 +606,7 @@ Davi Moreira
 </div>
 <div class="slide-body">
 <ul>
-<li>Watch the printed gap in points, then the overlap line that follows it.</li>
+<li>Watch the printed means, then the gap in points with its own 95% interval.</li>
 <li>The axis is fixed 0 to 100, so bar heights match the numbers they report.</li>
 <li>Each bar carries its value, its interval, and a hatch that survives grayscale.</li>
 </ul>
@@ -621,22 +622,26 @@ Davi Moreira
 <span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a>ci <span class="op">=</span> np.array([<span class="fl">1.96</span> <span class="op">*</span> v.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(weeks) <span class="cf">for</span> v <span class="kw">in</span> (a, b)]) <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Version A: </span><span class="sc">{</span>means[<span class="dv">0</span>]<span class="sc">:.0f}</span><span class="ss">% ± </span><span class="sc">{</span>ci[<span class="dv">0</span>]<span class="sc">:.0f}</span><span class="ss">   "</span></span>
 <span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"Version B: </span><span class="sc">{</span>means[<span class="dv">1</span>]<span class="sc">:.0f}</span><span class="ss">% ± </span><span class="sc">{</span>ci[<span class="dv">1</span>]<span class="sc">:.0f}</span><span class="ss">   gap </span><span class="sc">{</span>means[<span class="dv">1</span>]<span class="op">-</span>means[<span class="dv">0</span>]<span class="sc">:.0f}</span><span class="ss"> pts"</span>)</span>
-<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"intervals overlap: </span><span class="sc">{</span>means[<span class="dv">0</span>] <span class="op">+</span> ci[<span class="dv">0</span>] <span class="op">&gt;</span> means[<span class="dv">1</span>] <span class="op">-</span> ci[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a aria-hidden="true" tabindex="-1"></a><span class="co"># the honest figure: zero baseline, intervals drawn, pattern not colour alone</span></span>
-<span id="cb1-16"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.2</span>, <span class="fl">3.2</span>))</span>
-<span id="cb1-17"><a aria-hidden="true" tabindex="-1"></a>ax.bar([<span class="st">"Version A"</span>, <span class="st">"Version B"</span>], means, yerr<span class="op">=</span>ci, capsize<span class="op">=</span><span class="dv">6</span>,</span>
-<span id="cb1-18"><a aria-hidden="true" tabindex="-1"></a>       color<span class="op">=</span>[<span class="st">"#4a4a4a"</span>, <span class="st">"#a8a8a8"</span>], hatch<span class="op">=</span>[<span class="st">""</span>, <span class="st">"//"</span>], edgecolor<span class="op">=</span><span class="st">"black"</span>)</span>
-<span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
-<span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"completion rate (%)"</span>)</span>
-<span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Completion rate by checkout version"</span>)</span>
-<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (m, e) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(means, ci)):</span>
-<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a>    ax.text(i, m <span class="op">+</span> e <span class="op">+</span> <span class="dv">3</span>, <span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:.0f}</span><span class="ss">% ± </span><span class="sc">{</span>e<span class="sc">:.0f}</span><span class="ss">"</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb1-25"><a aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a><span class="co"># overlapping bars are not the test: the interval on the GAP is</span></span>
+<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> means[<span class="dv">1</span>] <span class="op">-</span> means[<span class="dv">0</span>]</span>
+<span id="cb1-15"><a aria-hidden="true" tabindex="-1"></a>se_gap <span class="op">=</span> np.sqrt(a.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> weeks <span class="op">+</span> b.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> weeks) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb1-16"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"gap B - A: </span><span class="sc">{</span>gap<span class="sc">:.1f}</span><span class="ss"> pts, 95% interval "</span></span>
+<span id="cb1-17"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>gap <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> se_gap<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>gap <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> se_gap<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb1-18"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a><span class="co"># the honest figure: zero baseline, intervals drawn, pattern not colour alone</span></span>
+<span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.2</span>, <span class="fl">3.2</span>))</span>
+<span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a>ax.bar([<span class="st">"Version A"</span>, <span class="st">"Version B"</span>], means, yerr<span class="op">=</span>ci, capsize<span class="op">=</span><span class="dv">6</span>,</span>
+<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a>       color<span class="op">=</span>[<span class="st">"#4a4a4a"</span>, <span class="st">"#a8a8a8"</span>], hatch<span class="op">=</span>[<span class="st">""</span>, <span class="st">"//"</span>], edgecolor<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"completion rate (%)"</span>)</span>
+<span id="cb1-25"><a aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Completion rate by checkout version"</span>)</span>
+<span id="cb1-26"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (m, e) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(means, ci)):</span>
+<span id="cb1-27"><a aria-hidden="true" tabindex="-1"></a>    ax.text(i, m <span class="op">+</span> e <span class="op">+</span> <span class="dv">3</span>, <span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:.0f}</span><span class="ss">% ± </span><span class="sc">{</span>e<span class="sc">:.0f}</span><span class="ss">"</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb1-28"><a aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-29"><a aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
-<p>Run it with SEED = 464 so everyone sees the same two means and the same intervals. The printout is the point of the cell: it states the gap and whether the intervals overlap, which are the two facts the honest headline is built from. Then read the plotting lines as the four audits turned into code, and ask which line you would have to delete to get the dishonest draft back.</p>
+<p>Run it with SEED = 464 so everyone sees the same two means and the same intervals. The printout is the point of the cell: it states the gap and the interval on that gap, which are the two facts the honest headline is built from. Then read the plotting lines as the four audits turned into code, and ask which line you would have to delete to get the dishonest draft back.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Davi Moreira">
   <title>HONR 46400: Evidence-Driven Research (Fall 2026) – HONR 46400 · Evidence-Driven Research</title>
@@ -586,12 +586,13 @@ Davi Moreira
 <ul>
 <li>You re-anchor to your quantity: the share over every municipality on the state roster.</li>
 <li>Unretrievable records get flagged, not dropped.</li>
-<li>At most one in six municipalities is confirmed to post on time.</li>
-<li>For most of the state you simply do not know.</li>
+<li>Only 102 of the 240 municipalities are confirmed to post on time.</li>
+<li>80 never came back, so the true share lies anywhere from 42% to 76%.</li>
+<li>For a third of the state you simply do not know.</li>
 </ul>
 </div>
 <aside class="notes">
-<p>The refined prompt says precisely what the earlier one left open, and the picture changes. Keep the chapter’s bound on the new number: one in six is the confirmed share, and the rest of the roster is unknown rather than non-compliant. That unknown is a finding you report, not a gap to paper over.</p>
+<p>The refined prompt says precisely what the earlier one left open, and the picture changes. Keep the chapter’s bounds on the new number: 42% is the confirmed share (102 of 240), 76% is what you would get if every missing town posted on time, and the 80 unretrieved towns are unknown rather than non-compliant. That unknown is a finding you report, not a gap to paper over.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -663,9 +664,10 @@ Davi Moreira
 <span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the same after .dropna()            : </span><span class="sc">{</span>after_dropna<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">%"</span>)</span>
 <span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"whole roster, unretrievable flagged : between "</span></span>
 <span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>worst_case<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% and </span><span class="sc">{</span>best_case<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">%"</span>)</span>
-<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"records the scraper never returned  : </span><span class="sc">{</span>(<span class="op">~</span>scraped)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span>roster<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">the clean run was never wrong about its own rows. it was answering"</span>)</span>
-<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a different question than the one you asked"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"confirmed on time                   : </span><span class="sc">{</span>(on_time <span class="op">&amp;</span> scraped)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span>roster<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"records the scraper never returned  : </span><span class="sc">{</span>(<span class="op">~</span>scraped)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span>roster<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">the clean run was never wrong about its own rows. it was answering"</span>)</span>
+<span id="cb1-25"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a different question than the one you asked"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>The block reproduces all three turns on the same 240-municipality roster, including the rows the scraper never returned. Run it and read the three numbers in order, because the movement between them is the lesson. Ask the room which of the printed figures they would put in a report, and what sentence would have to travel with it.</p>
